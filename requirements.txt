@@ -5,3 +5,7 @@ scikit-learn
 xgboost
 jupyter
 osmnx
+
+pystac-client
+planetary-computer
+rioxarray
