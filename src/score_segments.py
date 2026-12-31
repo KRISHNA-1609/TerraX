@@ -27,8 +27,6 @@ def features(cells):
     t = pd.DataFrame(stack[:, cells[:, 0], cells[:, 1]].T, columns=layers)
     t["aspect_sin"] = np.sin(np.radians(t.aspect))
     t["aspect_cos"] = np.cos(np.radians(t.aspect))
-    for code in CODES:
-        t[f"cover_{code}"] = (t.landcover == code).astype(int)
     return t.drop(columns=["aspect", "dist_road", "landcover"])
 
 models = []
@@ -88,7 +86,6 @@ for number, piece in enumerate(pieces, 1):
         "Curvature": by_name["curvature"], "River distance": by_name["dist_river"],
         "Rainfall": by_name["rainfall"],
         "Slope direction": by_name["aspect_sin"] + by_name["aspect_cos"],
-        "Land cover": sum(v for k, v in by_name.items() if k.startswith("cover_")),
     }
     spread = probs[:, top].mean(axis=1).std()
     rows.append({
